@@ -1,4 +1,11 @@
-app/
-requirements.txt
-Dockerfile
-.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.egg-info/
+.pytest_cache/
+.git/
+.gitignore
+*.md
