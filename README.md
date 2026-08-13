@@ -1,6 +1,9 @@
 # 🛡️ Thiqah AI (ثقة) — Saudi PDPL Autonomous Compliance Auditor
 
-An enterprise-grade autonomous compliance audit system for the Saudi **Personal Data Protection Law (PDPL)**.
+> **Author:** Nawaf BinTaleb  
+> **Institution:** SDAIA Academy  
+> **Program:** Advanced Agentic AI Systems Engineering  
+> **GitHub:** [SDAIA Academy GitHub](https://github.com/SDAIAAcademy)
 
 Powered by a LangGraph ReAct agent running **Gemini 2.5 Flash** via OpenRouter, with LangSmith tracing and Pydantic input/output guardrails.
 
@@ -137,6 +140,13 @@ The agent uses LangGraph's `create_react_agent` — a lightweight ReAct (Reason 
 - **Guardrail sandwich** — input validated before the agent, output validated after, so malformed LLM output never reaches the client
 - **Tool-grounded** — the agent must look up PDPL articles before citing them, reducing hallucination
 - **Model-agnostic** — swapping the LLM is a one-line change in `graph.py`; the ReAct loop works with any OpenAI-compatible model on OpenRouter
+- 
+### Key Challenges
+
+- **Frontend RTT** — an RTT penalty from vercel due to (free tier) sub, solution might involve improving the api wiring
+- **Backend RTT** — a heavy RTT penalty from fly.io (free tier) , solution might involve paying for a good backend provider
+- **Gemini Flash** — a heavu RTT penalty specially during high load times, solution might involve switching to a model with a lesser load with a higher tps
+-
 
 ### Performance
 
@@ -391,6 +401,16 @@ Three sample documents are included in `test_docs/` for testing the full risk sp
 | `03_mixed_warning.md` | ~30–40 (Warning) | Health app with partial compliance gaps |
 
 ---
+
+DEMO LINK: https://thiqah-dusky.vercel.app/
+
+
+## Screenshots
+
+<img width="1303" height="953" alt="image" src="https://github.com/user-attachments/assets/bfeddae6-14da-464f-bb77-4cbf1df19dbe" />
+<img width="1283" height="827" alt="image" src="https://github.com/user-attachments/assets/5b3c4dd0-3964-4681-96f7-2a721233346d" />
+<img width="1402" height="922" alt="image" src="https://github.com/user-attachments/assets/9168fc05-22c8-4bc3-88b4-b57fa8867994" />
+
 
 ## 📜 License
 
